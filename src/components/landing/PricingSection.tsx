@@ -71,16 +71,17 @@ const PricingSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`card-lift rounded-2xl p-6 border relative overflow-hidden flex flex-col ${
+              whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.25 } }}
+              className={`group rounded-2xl p-6 border relative overflow-hidden flex flex-col cursor-pointer transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/30 ${
                 plan.highlighted
                   ? "border-foreground/20 bg-secondary"
-                  : "border-border bg-card"
+                  : "border-border bg-card hover:border-foreground/10"
               }`}
             >
               {/* Glossy top edge */}
-              {plan.highlighted && (
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-foreground/30 to-transparent" />
-              )}
+              <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-foreground/30 to-transparent transition-opacity duration-300 ${
+                plan.highlighted ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+              }`} />
 
               <div className="mb-6">
                 <div className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2">{plan.name}</div>

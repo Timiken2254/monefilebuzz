@@ -2,7 +2,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
-const navItems = ["Features", "Files", "Links", "Analytics", "Pricing"];
+const navItems = [
+  { label: "Features", target: "features" },
+  { label: "Files", target: "files" },
+  { label: "Links", target: "links" },
+  { label: "Analytics", target: "analytics" },
+  { label: "Pricing", target: "pricing" },
+];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -15,8 +21,12 @@ const Navbar = () => {
   }, []);
 
   const scrollTo = (id: string) => {
-    const el = document.getElementById(id.toLowerCase());
-    el?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 80;
+      const y = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
     setMobileOpen(false);
   };
 
@@ -25,7 +35,7 @@ const Navbar = () => {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 glass border border-border rounded-full px-6 py-3 flex items-center gap-6 transition-shadow duration-300 ${
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[95vw] glass border border-border rounded-full px-6 py-3 flex items-center justify-center gap-6 transition-shadow duration-300 ${
         scrolled ? "shadow-2xl shadow-black/40" : ""
       }`}
     >
@@ -37,11 +47,11 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-1">
         {navItems.map((item) => (
           <button
-            key={item}
-            onClick={() => scrollTo(item)}
+            key={item.label}
+            onClick={() => scrollTo(item.target)}
             className="px-3 py-1.5 text-sm font-body font-light text-muted-foreground hover:text-foreground transition-colors duration-200 rounded-full hover:bg-secondary/50"
           >
-            {item}
+            {item.label}
           </button>
         ))}
       </div>
@@ -70,11 +80,11 @@ const Navbar = () => {
           >
             {navItems.map((item) => (
               <button
-                key={item}
-                onClick={() => scrollTo(item)}
+                key={item.label}
+                onClick={() => scrollTo(item.target)}
                 className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground text-left rounded-lg hover:bg-secondary/50 transition-colors"
               >
-                {item}
+                {item.label}
               </button>
             ))}
             <div className="border-t border-border pt-2 mt-2 flex flex-col gap-2">
