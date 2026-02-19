@@ -32,14 +32,15 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      initial={{ opacity: 0, y: -60 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[95vw] glass border border-border rounded-full px-6 py-3 flex items-center justify-center gap-6 transition-shadow duration-300 ${
+      style={{ position: "fixed", top: 16, left: "50%", x: "-50%", zIndex: 50 }}
+      className={`w-auto max-w-[95vw] glass border border-border rounded-full px-4 py-2.5 flex items-center gap-1 transition-shadow duration-300 ${
         scrolled ? "shadow-2xl shadow-black/40" : ""
       }`}
     >
-      <a href="#" className="font-display text-lg tracking-tight text-foreground font-semibold whitespace-nowrap">
+      <a href="#" className="font-display text-lg tracking-tight text-foreground font-semibold whitespace-nowrap mr-4">
         Monefile
       </a>
 
@@ -56,11 +57,11 @@ const Navbar = () => {
         ))}
       </div>
 
-      <div className="hidden md:flex items-center gap-2 ml-2">
-        <button className="px-3 py-1.5 text-sm font-body font-light text-muted-foreground hover:text-foreground transition-colors">
+      <div className="hidden md:flex items-center gap-2 ml-3">
+        <button className="px-3 py-1.5 text-sm font-body font-light text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
           Login
         </button>
-        <button className="gradient-btn-primary text-primary-foreground px-4 py-1.5 rounded-full text-sm font-body font-medium hover:opacity-90 transition-opacity">
+        <button className="gradient-btn-primary text-primary-foreground px-4 py-1.5 rounded-full text-sm font-body font-medium hover:opacity-90 transition-opacity whitespace-nowrap">
           Get Started
         </button>
       </div>
