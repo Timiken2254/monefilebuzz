@@ -13,7 +13,7 @@ const HowItWorks = () => {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="section-grey py-20 md:py-28">
+    <section id="how-it-works" className="section-grey py-20 md:py-28">
       <div ref={ref} className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -1,9 +1,11 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 const FinalCTA = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const navigate = useNavigate();
 
   return (
     <section className="section-light py-20 md:py-28 relative overflow-hidden">
@@ -22,10 +24,10 @@ const FinalCTA = () => {
             Create links, upload files, build your page, and track everything — all from one dashboard.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="bg-foreground text-background px-7 py-3 rounded-full font-body font-medium text-sm hover:opacity-90 transition-opacity">
+             <button onClick={() => navigate("/auth")} className="bg-foreground text-background px-7 py-3 rounded-full font-body font-medium text-sm hover:opacity-90 transition-opacity">
               Get Started Free
             </button>
-            <button className="border border-border text-foreground px-7 py-3 rounded-full font-body font-light text-sm hover:bg-surface-grey transition-colors">
+            <button onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })} className="border border-border text-foreground px-7 py-3 rounded-full font-body font-light text-sm hover:bg-surface-grey transition-colors">
               View Pricing
             </button>
           </div>
