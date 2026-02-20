@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import heroDashboard from "@/assets/hero-dashboard.png";
 
 const cycleWords = ["Links.", "Files.", "Creator Pages.", "Short URLs."];
 
 const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -50,10 +52,10 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <button className="gradient-btn-primary text-primary-foreground px-7 py-3 rounded-full font-body font-medium text-sm hover:opacity-90 transition-opacity">
+            <button onClick={() => navigate("/auth")} className="gradient-btn-primary text-primary-foreground px-7 py-3 rounded-full font-body font-medium text-sm hover:opacity-90 transition-opacity">
               Get Started Free
             </button>
-            <button className="border border-border text-foreground px-7 py-3 rounded-full font-body font-light text-sm hover:bg-secondary/30 transition-colors">
+            <button onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })} className="border border-border text-foreground px-7 py-3 rounded-full font-body font-light text-sm hover:bg-secondary/30 transition-colors">
               See How It Works
             </button>
           </div>

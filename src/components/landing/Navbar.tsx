@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const navItems = [
   { label: "Features", target: "features" },
@@ -13,6 +14,7 @@ const navItems = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -58,10 +60,10 @@ const Navbar = () => {
       </div>
 
       <div className="hidden md:flex items-center gap-2 ml-3">
-        <button className="px-3 py-1.5 text-sm font-body font-light text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
+        <button onClick={() => navigate("/auth")} className="px-3 py-1.5 text-sm font-body font-light text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
           Login
         </button>
-        <button className="gradient-btn-primary text-primary-foreground px-4 py-1.5 rounded-full text-sm font-body font-medium hover:opacity-90 transition-opacity whitespace-nowrap">
+        <button onClick={() => navigate("/auth")} className="gradient-btn-primary text-primary-foreground px-4 py-1.5 rounded-full text-sm font-body font-medium hover:opacity-90 transition-opacity whitespace-nowrap">
           Get Started
         </button>
       </div>
@@ -89,8 +91,8 @@ const Navbar = () => {
               </button>
             ))}
             <div className="border-t border-border pt-2 mt-2 flex flex-col gap-2">
-              <button className="px-3 py-2 text-sm text-muted-foreground">Login</button>
-              <button className="gradient-btn-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium">
+              <button onClick={() => { navigate("/auth"); setMobileOpen(false); }} className="px-3 py-2 text-sm text-muted-foreground">Login</button>
+              <button onClick={() => { navigate("/auth"); setMobileOpen(false); }} className="gradient-btn-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium">
                 Get Started
               </button>
             </div>
