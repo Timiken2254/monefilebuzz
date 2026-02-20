@@ -6,6 +6,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
+import DashboardLayout from "./layouts/DashboardLayout";
+import DashboardHome from "./pages/Dashboard";
+import LinksPage from "./pages/dashboard/LinksPage";
+import FilesPage from "./pages/dashboard/FilesPage";
+import PagesPage from "./pages/dashboard/PagesPage";
+import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
+import EarningsPage from "./pages/dashboard/EarningsPage";
+import SettingsPage from "./pages/dashboard/SettingsPage";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +26,15 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<DashboardHome />} />
+            <Route path="links" element={<LinksPage />} />
+            <Route path="files" element={<FilesPage />} />
+            <Route path="pages" element={<PagesPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="earnings" element={<EarningsPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
