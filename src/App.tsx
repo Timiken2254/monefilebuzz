@@ -11,7 +11,7 @@ import DashboardHome from "./pages/Dashboard";
 import LinksPage from "./pages/dashboard/LinksPage";
 import FilesPage from "./pages/dashboard/FilesPage";
 import PagesPage from "./pages/dashboard/PagesPage";
-import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
+import QRCodesPage from "./pages/dashboard/QRCodesPage";
 import EarningsPage from "./pages/dashboard/EarningsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 
@@ -31,7 +31,7 @@ const App = () => (
             <Route path="links" element={<LinksPage />} />
             <Route path="files" element={<FilesPage />} />
             <Route path="pages" element={<PagesPage />} />
-            <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="qr-codes" element={<QRCodesPage />} />
             <Route path="earnings" element={<EarningsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

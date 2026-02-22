@@ -5,7 +5,7 @@ import {
   Link2,
   FileUp,
   Globe,
-  BarChart3,
+  QrCode,
   DollarSign,
   Settings,
   ChevronLeft,
@@ -22,7 +22,7 @@ const navItems = [
   { label: "Links", icon: Link2, path: "/dashboard/links" },
   { label: "Files", icon: FileUp, path: "/dashboard/files" },
   { label: "Pages", icon: Globe, path: "/dashboard/pages" },
-  { label: "Analytics", icon: BarChart3, path: "/dashboard/analytics" },
+  { label: "QR Codes", icon: QrCode, path: "/dashboard/qr-codes" },
   { label: "Earnings", icon: DollarSign, path: "/dashboard/earnings" },
 ];
 
