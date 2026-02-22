@@ -5,11 +5,8 @@ import {
   Globe,
   QrCode,
   ArrowRight,
-  TrendingUp,
-  Eye,
-  MousePointerClick,
   Sparkles,
-  Zap,
+  Rocket,
 } from "lucide-react";
 
 const container = {
@@ -21,13 +18,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
-
-const stats = [
-  { label: "Total Clicks", value: "12,843", change: "+12.5%", icon: MousePointerClick },
-  { label: "Active Links", value: "248", change: "+8", icon: Link2 },
-  { label: "Page Views", value: "5,621", change: "+22.3%", icon: Eye },
-  { label: "Revenue", value: "$1,240", change: "+$180", icon: TrendingUp },
-];
 
 const actions = [
   {
@@ -85,18 +75,18 @@ const Dashboard = () => {
         <div className="relative z-10 max-w-lg">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium mb-4">
             <Sparkles size={12} />
-            New Feature
+            What's New
           </div>
           <h2 className="text-2xl font-display font-semibold leading-tight mb-2">
-            Smart Link Analytics with AI Insights
+            Monetize Every Link, File & Page
           </h2>
           <p className="text-sm text-white/70 leading-relaxed mb-6 font-body">
-            Understand your audience better with AI-powered click predictions,
-            geo-targeting recommendations, and optimal posting times.
+            Turn your content into revenue. Enable ads on your links, files, and bio pages —
+            earn every time someone clicks, downloads, or visits. Start earning passively today.
           </p>
           <button className="inline-flex items-center gap-2 bg-white text-[#0A0A0A] px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/90 transition-colors">
-            Try it now
-            <Zap size={14} />
+            Start Earning
+            <Rocket size={14} />
           </button>
         </div>
 
@@ -104,27 +94,6 @@ const Dashboard = () => {
         <div className="absolute -right-10 -top-10 w-60 h-60 rounded-full bg-white/5" />
         <div className="absolute -right-5 -bottom-16 w-40 h-40 rounded-full bg-white/5" />
         <div className="absolute right-28 top-4 w-20 h-20 rounded-full bg-white/5" />
-      </motion.div>
-
-      {/* Stats */}
-      <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-white rounded-2xl border border-[#EFEFEF] p-5 hover:shadow-md hover:shadow-black/[0.03] transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-xl bg-[#F5F5F5] flex items-center justify-center">
-                <stat.icon size={16} className="text-[#6B6B6B]" />
-              </div>
-              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
-                {stat.change}
-              </span>
-            </div>
-            <p className="text-2xl font-semibold text-[#0A0A0A] font-body">{stat.value}</p>
-            <p className="text-xs text-[#9B9B9B] mt-1 font-body">{stat.label}</p>
-          </div>
-        ))}
       </motion.div>
 
       {/* Quick Actions heading */}
