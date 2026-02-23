@@ -24,14 +24,14 @@ const links = [
 ];
 
 const LinksPage = () => (
-  <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-8">
+  <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
     <motion.div variants={fadeUp}>
       <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">Links</h1>
       <p className="text-sm text-[#8A8A8A] mt-1 font-body">Manage and track all your shortened links.</p>
     </motion.div>
 
     {/* Stats */}
-    <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
+    <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
       {stats.map((s) => (
         <div key={s.label} className="bg-white rounded-2xl border border-[#EFEFEF] p-5">
           <div className="flex items-center gap-3 mb-3">
@@ -47,6 +47,7 @@ const LinksPage = () => (
 
     {/* Table */}
     <motion.div variants={fadeUp} className="bg-white rounded-2xl border border-[#EFEFEF] overflow-hidden">
+      <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow className="border-[#F2F2F2] hover:bg-transparent">
@@ -90,6 +91,7 @@ const LinksPage = () => (
           ))}
         </TableBody>
       </Table>
+      </div>
     </motion.div>
   </motion.div>
 );
