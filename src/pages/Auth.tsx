@@ -91,7 +91,7 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex bg-background">
       {/* ─── LEFT: Auth Form ─── */}
-      <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col justify-center px-8 md:px-14 py-12 relative z-10">
+      <div className="w-full lg:w-[560px] xl:w-[620px] flex flex-col justify-center px-6 sm:px-10 md:px-16 py-12 relative z-10">
         {/* Logo */}
         <a href="/" className="font-display text-2xl text-foreground font-semibold mb-12">
           Monefile
