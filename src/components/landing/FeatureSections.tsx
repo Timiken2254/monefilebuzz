@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, type ReactNode } from "react";
-import { Link, Upload, User, BarChart3, Sparkles } from "lucide-react";
+import { Link, Upload, User, BarChart3, Sparkles, QrCode, DollarSign } from "lucide-react";
 
 interface FeatureData {
   id: string;
@@ -47,11 +47,29 @@ const features: FeatureData[] = [
     bgClass: "section-grey",
   },
   {
+    id: "qr-codes",
+    icon: <QrCode className="w-5 h-5" />,
+    heading: "Generate QR codes that connect the physical to digital.",
+    body: "Create dynamic QR codes for any link, file, or page. Print them on flyers, packaging, or merch — and track every scan with full analytics. Update the destination anytime without reprinting.",
+    bullets: ["Product packaging", "Event flyers & posters", "Business cards", "Restaurant menus"],
+    reversed: true,
+    bgClass: "section-light",
+  },
+  {
     id: "analytics",
     icon: <BarChart3 className="w-5 h-5" />,
     heading: "See what people actually interact with.",
-    body: "Every link, file, and page comes with built-in analytics. Track views, clicks, downloads, and engagement quality so you know what works and what doesn't. No guesswork. Just clear insights.",
+    body: "Every link, file, QR code, and page comes with built-in analytics. Track views, clicks, downloads, scans, and engagement quality so you know what works and what doesn't. No guesswork. Just clear insights.",
     bgClass: "section-dark",
+  },
+  {
+    id: "earnings",
+    icon: <DollarSign className="w-5 h-5" />,
+    heading: "Earn from your content — completely optional.",
+    body: "Enable ads on your file download pages and bio pages to earn based on real engagement. Links and QR codes drive traffic to your monetized content. You control what earns and what stays clean.",
+    bullets: ["Earn per 1,000 file downloads", "Earn per 1,000 page views", "Geo-based CPM rates", "Pro plans = no ads, clean experience"],
+    reversed: true,
+    bgClass: "section-grey",
   },
 ];
 
