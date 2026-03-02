@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileUp, Download, Copy, Pencil, Trash2, DollarSign } from "lucide-react";
+import CreateFileDialog from "@/components/dashboard/CreateFileDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -30,8 +31,13 @@ const FilesPage = () => {
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
       <motion.div variants={fadeUp}>
-        <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">Files</h1>
-        <p className="text-sm text-[#8A8A8A] mt-1 font-body">Upload and manage your shared files.</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">Files</h1>
+            <p className="text-sm text-[#8A8A8A] mt-1 font-body">Upload and manage your shared files.</p>
+          </div>
+          <CreateFileDialog onCreated={fetchFiles} />
+        </div>
       </motion.div>
 
       <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
