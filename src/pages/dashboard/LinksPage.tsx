@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link2, MousePointerClick, Copy, Pencil, Trash2, ExternalLink } from "lucide-react";
+import CreateLinkDialog from "@/components/dashboard/CreateLinkDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -30,8 +31,13 @@ const LinksPage = () => {
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
       <motion.div variants={fadeUp}>
-        <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">Links</h1>
-        <p className="text-sm text-[#8A8A8A] mt-1 font-body">Manage and track all your shortened links.</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">Links</h1>
+            <p className="text-sm text-[#8A8A8A] mt-1 font-body">Manage and track all your shortened links.</p>
+          </div>
+          <CreateLinkDialog onCreated={fetchLinks} />
+        </div>
       </motion.div>
 
       <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

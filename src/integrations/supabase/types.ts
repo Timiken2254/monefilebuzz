@@ -87,36 +87,63 @@ export type Database = {
         Row: {
           ads_enabled: boolean
           created_at: string
+          description: string | null
           download_code: string
           downloads: number
           earnings: number
+          email_gate: boolean
+          expiry_date: string | null
+          file_size: number | null
+          file_type: string | null
           file_url: string | null
           id: string
+          is_active: boolean
+          max_downloads: number | null
           name: string
+          password: string | null
+          thumbnail_url: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
           ads_enabled?: boolean
           created_at?: string
+          description?: string | null
           download_code: string
           downloads?: number
           earnings?: number
+          email_gate?: boolean
+          expiry_date?: string | null
+          file_size?: number | null
+          file_type?: string | null
           file_url?: string | null
           id?: string
+          is_active?: boolean
+          max_downloads?: number | null
           name: string
+          password?: string | null
+          thumbnail_url?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
           ads_enabled?: boolean
           created_at?: string
+          description?: string | null
           download_code?: string
           downloads?: number
           earnings?: number
+          email_gate?: boolean
+          expiry_date?: string | null
+          file_size?: number | null
+          file_type?: string | null
           file_url?: string | null
           id?: string
+          is_active?: boolean
+          max_downloads?: number | null
           name?: string
+          password?: string | null
+          thumbnail_url?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -126,30 +153,57 @@ export type Database = {
         Row: {
           clicks: number
           created_at: string
+          custom_alias: string | null
+          expiry_date: string | null
           id: string
+          is_active: boolean
+          max_clicks: number | null
           name: string
+          og_description: string | null
+          og_image: string | null
+          og_title: string | null
           original_url: string
+          password: string | null
           short_code: string
+          tags: string[] | null
           updated_at: string
           user_id: string
         }
         Insert: {
           clicks?: number
           created_at?: string
+          custom_alias?: string | null
+          expiry_date?: string | null
           id?: string
+          is_active?: boolean
+          max_clicks?: number | null
           name: string
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
           original_url: string
+          password?: string | null
           short_code: string
+          tags?: string[] | null
           updated_at?: string
           user_id: string
         }
         Update: {
           clicks?: number
           created_at?: string
+          custom_alias?: string | null
+          expiry_date?: string | null
           id?: string
+          is_active?: boolean
+          max_clicks?: number | null
           name?: string
+          og_description?: string | null
+          og_image?: string | null
+          og_title?: string | null
           original_url?: string
+          password?: string | null
           short_code?: string
+          tags?: string[] | null
           updated_at?: string
           user_id?: string
         }
@@ -158,30 +212,60 @@ export type Database = {
       pages: {
         Row: {
           ads_enabled: boolean
+          avatar_url: string | null
+          blocks: Json
+          cover_image: string | null
           created_at: string
+          description: string | null
+          font_style: string
           id: string
+          is_published: boolean
           name: string
+          seo_description: string | null
+          seo_title: string | null
           slug: string
+          template: string
+          theme_color: string
           updated_at: string
           user_id: string
           views: number
         }
         Insert: {
           ads_enabled?: boolean
+          avatar_url?: string | null
+          blocks?: Json
+          cover_image?: string | null
           created_at?: string
+          description?: string | null
+          font_style?: string
           id?: string
+          is_published?: boolean
           name: string
+          seo_description?: string | null
+          seo_title?: string | null
           slug: string
+          template?: string
+          theme_color?: string
           updated_at?: string
           user_id: string
           views?: number
         }
         Update: {
           ads_enabled?: boolean
+          avatar_url?: string | null
+          blocks?: Json
+          cover_image?: string | null
           created_at?: string
+          description?: string | null
+          font_style?: string
           id?: string
+          is_published?: boolean
           name?: string
+          seo_description?: string | null
+          seo_title?: string | null
           slug?: string
+          template?: string
+          theme_color?: string
           updated_at?: string
           user_id?: string
           views?: number
@@ -265,31 +349,49 @@ export type Database = {
       }
       qr_codes: {
         Row: {
+          bg_color: string
           color: string
           created_at: string
+          frame_text: string | null
           id: string
+          is_dynamic: boolean
+          logo_url: string | null
           name: string
           scans: number
+          style: string
+          target_type: string
           target_url: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          bg_color?: string
           color?: string
           created_at?: string
+          frame_text?: string | null
           id?: string
+          is_dynamic?: boolean
+          logo_url?: string | null
           name: string
           scans?: number
+          style?: string
+          target_type?: string
           target_url?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          bg_color?: string
           color?: string
           created_at?: string
+          frame_text?: string | null
           id?: string
+          is_dynamic?: boolean
+          logo_url?: string | null
           name?: string
           scans?: number
+          style?: string
+          target_type?: string
           target_url?: string | null
           updated_at?: string
           user_id?: string

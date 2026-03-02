@@ -1,42 +1,49 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Link2, FileUp, Globe, QrCode, ArrowRight, Sparkles, Rocket } from "lucide-react";
+import { Link2, FileUp, Globe, QrCode, Sparkles, Rocket } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import CreateLinkDialog from "@/components/dashboard/CreateLinkDialog";
+import CreateFileDialog from "@/components/dashboard/CreateFileDialog";
+import CreatePageDialog from "@/components/dashboard/CreatePageDialog";
+import CreateQRDialog from "@/components/dashboard/CreateQRDialog";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
 const fadeUp = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } } };
-
-const actions = [
-  { title: "Create Short Link", description: "Shorten any URL and track every click.", icon: Link2, color: "bg-blue-50", iconColor: "text-blue-600", borderColor: "border-blue-100" },
-  { title: "Upload a File", description: "Share files instantly with a single link.", icon: FileUp, color: "bg-emerald-50", iconColor: "text-emerald-600", borderColor: "border-emerald-100" },
-  { title: "Create Bio Page", description: "Build a beautiful link-in-bio page.", icon: Globe, color: "bg-violet-50", iconColor: "text-violet-600", borderColor: "border-violet-100" },
-  { title: "Generate QR Code", description: "Create branded QR codes for any link.", icon: QrCode, color: "bg-amber-50", iconColor: "text-amber-600", borderColor: "border-amber-100" },
-];
 
 const Dashboard = () => {
   const { profile } = useAuth();
   const [counts, setCounts] = useState({ links: 0, files: 0, pages: 0, qr_codes: 0 });
 
-  useEffect(() => {
-    const fetchCounts = async () => {
-      const [links, files, pages, qr] = await Promise.all([
-        supabase.from("links").select("id", { count: "exact", head: true }),
-        supabase.from("files").select("id", { count: "exact", head: true }),
-        supabase.from("pages").select("id", { count: "exact", head: true }),
-        supabase.from("qr_codes").select("id", { count: "exact", head: true }),
-      ]);
-      setCounts({
-        links: links.count || 0,
-        files: files.count || 0,
-        pages: pages.count || 0,
-        qr_codes: qr.count || 0,
-      });
-    };
-    fetchCounts();
-  }, []);
+  const fetchCounts = async () => {
+    const [links, files, pages, qr] = await Promise.all([
+      supabase.from("links").select("id", { count: "exact", head: true }),
+      supabase.from("files").select("id", { count: "exact", head: true }),
+      supabase.from("pages").select("id", { count: "exact", head: true }),
+      supabase.from("qr_codes").select("id", { count: "exact", head: true }),
+    ]);
+    setCounts({
+      links: links.count || 0,
+      files: files.count || 0,
+      pages: pages.count || 0,
+      qr_codes: qr.count || 0,
+    });
+  };
+
+  useEffect(() => { fetchCounts(); }, []);
 
   const displayName = profile?.first_name || profile?.display_name || "there";
+
+  const actions = [
+    { title: "Create Short Link", description: "Shorten any URL and track every click.", icon: Link2, color: "bg-blue-50", iconColor: "text-blue-600", borderColor: "border-blue-100",
+      dialog: (trigger: React.ReactNode) => <CreateLinkDialog onCreated={fetchCounts} trigger={trigger} /> },
+    { title: "Upload a File", description: "Share files instantly with a single link.", icon: FileUp, color: "bg-emerald-50", iconColor: "text-emerald-600", borderColor: "border-emerald-100",
+      dialog: (trigger: React.ReactNode) => <CreateFileDialog onCreated={fetchCounts} trigger={trigger} /> },
+    { title: "Create Bio Page", description: "Build a beautiful link-in-bio page.", icon: Globe, color: "bg-violet-50", iconColor: "text-violet-600", borderColor: "border-violet-100",
+      dialog: (trigger: React.ReactNode) => <CreatePageDialog onCreated={fetchCounts} trigger={trigger} /> },
+    { title: "Generate QR Code", description: "Create branded QR codes for any link.", icon: QrCode, color: "bg-amber-50", iconColor: "text-amber-600", borderColor: "border-amber-100",
+      dialog: (trigger: React.ReactNode) => <CreateQRDialog onCreated={fetchCounts} trigger={trigger} /> },
+  ];
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="max-w-6xl mx-auto space-y-8">
@@ -66,14 +73,16 @@ const Dashboard = () => {
       </motion.div>
 
       <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {actions.map((action) => (
-          <button key={action.title} className={`group text-left bg-white rounded-2xl border ${action.borderColor} p-6 hover:shadow-lg hover:shadow-black/[0.04] hover:-translate-y-1 transition-all duration-300`}>
-            <div className={`w-11 h-11 rounded-xl ${action.color} flex items-center justify-center mb-4`}><action.icon size={20} className={action.iconColor} /></div>
-            <h3 className="text-sm font-semibold text-[#0A0A0A] mb-1 font-body">{action.title}</h3>
-            <p className="text-xs text-[#8A8A8A] leading-relaxed mb-4 font-body">{action.description}</p>
-            <div className="flex items-center gap-1 text-xs font-medium text-[#0A0A0A] opacity-0 group-hover:opacity-100 transition-opacity duration-200">Get started <ArrowRight size={12} /></div>
-          </button>
-        ))}
+        {actions.map((action) => {
+          const card = (
+            <button key={action.title} className={`group text-left bg-white rounded-2xl border ${action.borderColor} p-6 hover:shadow-lg hover:shadow-black/[0.04] hover:-translate-y-1 transition-all duration-300 w-full`}>
+              <div className={`w-11 h-11 rounded-xl ${action.color} flex items-center justify-center mb-4`}><action.icon size={20} className={action.iconColor} /></div>
+              <h3 className="text-sm font-semibold text-[#0A0A0A] mb-1 font-body">{action.title}</h3>
+              <p className="text-xs text-[#8A8A8A] leading-relaxed mb-4 font-body">{action.description}</p>
+            </button>
+          );
+          return <div key={action.title}>{action.dialog(card)}</div>;
+        })}
       </motion.div>
     </motion.div>
   );

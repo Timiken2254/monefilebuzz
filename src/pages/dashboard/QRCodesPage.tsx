@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { QrCode, ScanLine, Pencil, Download, BarChart3, Trash2 } from "lucide-react";
+import CreateQRDialog from "@/components/dashboard/CreateQRDialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -42,8 +43,13 @@ const QRCodesPage = () => {
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
       <motion.div variants={fadeUp}>
-        <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">QR Codes</h1>
-        <p className="text-sm text-[#8A8A8A] mt-1 font-body">Create and manage your QR codes.</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-display font-semibold text-[#0A0A0A]">QR Codes</h1>
+            <p className="text-sm text-[#8A8A8A] mt-1 font-body">Create and manage your QR codes.</p>
+          </div>
+          <CreateQRDialog onCreated={fetchQR} />
+        </div>
       </motion.div>
 
       <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
