@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileUp, Download, Copy, Pencil, Trash2, DollarSign } from "lucide-react";
 import CreateFileDialog from "@/components/dashboard/CreateFileDialog";
+import EditFileDialog from "@/components/dashboard/EditFileDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ const fadeUp = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transi
 const FilesPage = () => {
   const [files, setFiles] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editFile, setEditFile] = useState<any>(null);
 
   const fetchFiles = async () => {
     const { data } = await supabase.from("files").select("*").order("created_at", { ascending: false });
@@ -101,7 +103,7 @@ const FilesPage = () => {
                     </TableCell>
                     <TableCell className="text-right pr-6">
                       <div className="flex items-center justify-end gap-1">
-                        <button className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
+                        <button onClick={() => setEditFile(file)} className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
                         <button onClick={() => handleDelete(file.id)} className="p-1.5 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={14} className="text-[#9B9B9B]" /></button>
                       </div>
                     </TableCell>
@@ -112,6 +114,10 @@ const FilesPage = () => {
           </div>
         )}
       </motion.div>
+
+      {editFile && (
+        <EditFileDialog file={editFile} open={!!editFile} onOpenChange={(v) => { if (!v) setEditFile(null); }} onUpdated={fetchFiles} />
+      )}
     </motion.div>
   );
 };

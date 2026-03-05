@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link2, MousePointerClick, Copy, Pencil, Trash2, ExternalLink } from "lucide-react";
 import CreateLinkDialog from "@/components/dashboard/CreateLinkDialog";
+import EditLinkDialog from "@/components/dashboard/EditLinkDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ const fadeUp = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transi
 const LinksPage = () => {
   const [links, setLinks] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editLink, setEditLink] = useState<any>(null);
 
   const fetchLinks = async () => {
     const { data } = await supabase.from("links").select("*").order("created_at", { ascending: false });
@@ -70,6 +72,7 @@ const LinksPage = () => {
                   <TableHead className="text-[#9B9B9B] font-medium text-xs pl-6">Name</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs">Short Link</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs">Original URL</TableHead>
+                  <TableHead className="text-[#9B9B9B] font-medium text-xs text-center">Status</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs text-right">Clicks</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs text-right pr-6">Actions</TableHead>
                 </TableRow>
@@ -92,10 +95,15 @@ const LinksPage = () => {
                         <ExternalLink size={12} className="text-[#C0C0C0] shrink-0" />
                       </div>
                     </TableCell>
+                    <TableCell className="text-center">
+                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${link.is_active ? "bg-emerald-50 text-emerald-600" : "bg-[#F2F2F2] text-[#9B9B9B]"}`}>
+                        {link.is_active ? "Active" : "Paused"}
+                      </span>
+                    </TableCell>
                     <TableCell className="text-right text-sm font-semibold text-[#0A0A0A] font-body">{(link.clicks || 0).toLocaleString()}</TableCell>
                     <TableCell className="text-right pr-6">
                       <div className="flex items-center justify-end gap-1">
-                        <button className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
+                        <button onClick={() => setEditLink(link)} className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
                         <button onClick={() => handleDelete(link.id)} className="p-1.5 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={14} className="text-[#9B9B9B]" /></button>
                       </div>
                     </TableCell>
@@ -106,6 +114,10 @@ const LinksPage = () => {
           </div>
         )}
       </motion.div>
+
+      {editLink && (
+        <EditLinkDialog link={editLink} open={!!editLink} onOpenChange={(v) => { if (!v) setEditLink(null); }} onUpdated={fetchLinks} />
+      )}
     </motion.div>
   );
 };

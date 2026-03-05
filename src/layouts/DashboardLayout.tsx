@@ -31,7 +31,8 @@ const DashboardLayout = () => {
 
   useEffect(() => {
     if (!loading && !user) navigate("/auth", { replace: true });
-  }, [user, loading, navigate]);
+    if (!loading && user && profile && !profile.onboarding_completed) navigate("/onboarding", { replace: true });
+  }, [user, loading, profile, navigate]);
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center bg-[#F8F8F8]"><div className="animate-spin w-8 h-8 border-2 border-[#0A0A0A] border-t-transparent rounded-full" /></div>;

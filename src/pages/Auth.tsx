@@ -68,12 +68,14 @@ const Auth = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
 
-  const { signUp, signIn, user } = useAuth();
+  const { signUp, signIn, user, profile } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) navigate("/dashboard", { replace: true });
-  }, [user, navigate]);
+    if (user && profile) {
+      navigate(profile.onboarding_completed ? "/dashboard" : "/onboarding", { replace: true });
+    }
+  }, [user, profile, navigate]);
 
   useEffect(() => {
     const interval = setInterval(() => setCurrentSlide((p) => (p + 1) % slides.length), 4000);

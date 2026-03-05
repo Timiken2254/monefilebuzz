@@ -309,9 +309,11 @@ export type Database = {
           first_name: string | null
           id: string
           last_name: string | null
+          onboarding_completed: boolean
           phone: string | null
           timezone: string | null
           updated_at: string
+          use_cases: string[] | null
           username: string | null
           website: string | null
         }
@@ -324,9 +326,11 @@ export type Database = {
           first_name?: string | null
           id: string
           last_name?: string | null
+          onboarding_completed?: boolean
           phone?: string | null
           timezone?: string | null
           updated_at?: string
+          use_cases?: string[] | null
           username?: string | null
           website?: string | null
         }
@@ -339,9 +343,11 @@ export type Database = {
           first_name?: string | null
           id?: string
           last_name?: string | null
+          onboarding_completed?: boolean
           phone?: string | null
           timezone?: string | null
           updated_at?: string
+          use_cases?: string[] | null
           username?: string | null
           website?: string | null
         }

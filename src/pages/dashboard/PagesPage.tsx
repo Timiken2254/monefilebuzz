@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Globe, Eye, Copy, Pencil, Trash2, ExternalLink } from "lucide-react";
 import CreatePageDialog from "@/components/dashboard/CreatePageDialog";
+import EditPageDialog from "@/components/dashboard/EditPageDialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ const fadeUp = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transi
 const PagesPage = () => {
   const [pages, setPages] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editPage, setEditPage] = useState<any>(null);
 
   const fetchPages = async () => {
     const { data } = await supabase.from("pages").select("*").order("created_at", { ascending: false });
@@ -69,6 +71,7 @@ const PagesPage = () => {
                 <TableRow className="border-[#F2F2F2] hover:bg-transparent">
                   <TableHead className="text-[#9B9B9B] font-medium text-xs pl-6">Name</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs">Page URL</TableHead>
+                  <TableHead className="text-[#9B9B9B] font-medium text-xs text-center">Status</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs text-center">Ads</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs text-right">Views</TableHead>
                   <TableHead className="text-[#9B9B9B] font-medium text-xs text-right pr-6">Actions</TableHead>
@@ -86,6 +89,11 @@ const PagesPage = () => {
                       </div>
                     </TableCell>
                     <TableCell className="text-center">
+                      <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${page.is_published ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"}`}>
+                        {page.is_published ? "Published" : "Draft"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-center">
                       <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium ${page.ads_enabled ? "bg-emerald-50 text-emerald-600" : "bg-[#F2F2F2] text-[#9B9B9B]"}`}>
                         {page.ads_enabled ? "Yes" : "No"}
                       </span>
@@ -93,7 +101,7 @@ const PagesPage = () => {
                     <TableCell className="text-right text-sm font-semibold text-[#0A0A0A] font-body">{(page.views || 0).toLocaleString()}</TableCell>
                     <TableCell className="text-right pr-6">
                       <div className="flex items-center justify-end gap-1">
-                        <button className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
+                        <button onClick={() => setEditPage(page)} className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
                         <button onClick={() => handleDelete(page.id)} className="p-1.5 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={14} className="text-[#9B9B9B]" /></button>
                       </div>
                     </TableCell>
@@ -104,6 +112,10 @@ const PagesPage = () => {
           </div>
         )}
       </motion.div>
+
+      {editPage && (
+        <EditPageDialog page={editPage} open={!!editPage} onOpenChange={(v) => { if (!v) setEditPage(null); }} onUpdated={fetchPages} />
+      )}
     </motion.div>
   );
 };
