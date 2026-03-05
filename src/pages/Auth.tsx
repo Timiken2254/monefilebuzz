@@ -68,7 +68,7 @@ const Auth = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
 
-  const { signUp, signIn, user } = useAuth();
+  const { signUp, signIn, user, profile } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
