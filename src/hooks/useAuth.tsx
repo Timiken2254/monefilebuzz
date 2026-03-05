@@ -14,6 +14,8 @@ interface Profile {
   country: string | null;
   timezone: string | null;
   phone: string | null;
+  onboarding_completed: boolean;
+  use_cases: string[] | null;
 }
 
 interface AuthContextType {
