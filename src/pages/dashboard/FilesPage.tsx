@@ -81,8 +81,8 @@ const FilesPage = () => {
                     <TableCell className="pl-6 font-medium text-[#0A0A0A] text-sm font-body">{file.name}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-emerald-600 font-medium font-body">mnfl.io/f/{file.download_code}</span>
-                        <button onClick={() => { navigator.clipboard.writeText(`mnfl.io/f/${file.download_code}`); toast.success("Copied!"); }} className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors">
+                        <span className="text-sm text-emerald-600 font-medium font-body">monefile.buzz/f/{file.download_code}</span>
+                        <button onClick={() => { navigator.clipboard.writeText(`monefile.buzz/f/${file.download_code}`); toast.success("Copied!"); }} className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors">
                           <Copy size={13} className="text-[#B0B0B0]" />
                         </button>
                       </div>
