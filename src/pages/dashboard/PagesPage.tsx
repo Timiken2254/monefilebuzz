@@ -80,8 +80,8 @@ const PagesPage = () => {
                     <TableCell className="pl-6 font-medium text-[#0A0A0A] text-sm font-body">{page.name}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-violet-600 font-medium font-body">mnfl.io/p/{page.slug}</span>
-                        <button onClick={() => { navigator.clipboard.writeText(`mnfl.io/p/${page.slug}`); toast.success("Copied!"); }} className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><Copy size={13} className="text-[#B0B0B0]" /></button>
+                        <span className="text-sm text-violet-600 font-medium font-body">monefile.buzz/p/{page.slug}</span>
+                        <button onClick={() => { navigator.clipboard.writeText(`monefile.buzz/p/${page.slug}`); toast.success("Copied!"); }} className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><Copy size={13} className="text-[#B0B0B0]" /></button>
                         <button className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><ExternalLink size={13} className="text-[#B0B0B0]" /></button>
                       </div>
                     </TableCell>
