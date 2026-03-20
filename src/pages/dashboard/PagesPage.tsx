@@ -14,6 +14,7 @@ const PagesPage = () => {
   const [pages, setPages] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editPage, setEditPage] = useState<any>(null);
+  const [editorPage, setEditorPage] = useState<any>(null);
 
   const fetchPages = async () => {
     const { data } = await supabase.from("pages").select("*").order("created_at", { ascending: false });
