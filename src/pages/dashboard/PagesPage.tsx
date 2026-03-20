@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Globe, Eye, Copy, Pencil, Trash2, ExternalLink } from "lucide-react";
+import { Globe, Eye, Copy, Pencil, Trash2, ExternalLink, Blocks } from "lucide-react";
 import CreatePageDialog from "@/components/dashboard/CreatePageDialog";
 import EditPageDialog from "@/components/dashboard/EditPageDialog";
+import BioPageEditor from "@/components/dashboard/BioPageEditor";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
