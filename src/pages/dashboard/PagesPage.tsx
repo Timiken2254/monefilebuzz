@@ -32,6 +32,10 @@ const PagesPage = () => {
     fetchPages();
   };
 
+  if (editorPage) {
+    return <BioPageEditor page={editorPage} onBack={() => { setEditorPage(null); fetchPages(); }} />;
+  }
+
   return (
     <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08 } } }} className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
       <motion.div variants={fadeUp}>
@@ -87,7 +91,7 @@ const PagesPage = () => {
                       <div className="flex items-center gap-2">
                         <span className="text-sm text-violet-600 font-medium font-body">monefile.buzz/p/{page.slug}</span>
                         <button onClick={() => { navigator.clipboard.writeText(`monefile.buzz/p/${page.slug}`); toast.success("Copied!"); }} className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><Copy size={13} className="text-[#B0B0B0]" /></button>
-                        <button className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><ExternalLink size={13} className="text-[#B0B0B0]" /></button>
+                        <a href={`/p/${page.slug}`} target="_blank" rel="noopener" className="p-1 rounded-lg hover:bg-[#F2F2F2] transition-colors"><ExternalLink size={13} className="text-[#B0B0B0]" /></a>
                       </div>
                     </TableCell>
                     <TableCell className="text-center">
@@ -103,6 +107,7 @@ const PagesPage = () => {
                     <TableCell className="text-right text-sm font-semibold text-[#0A0A0A] font-body">{(page.views || 0).toLocaleString()}</TableCell>
                     <TableCell className="text-right pr-6">
                       <div className="flex items-center justify-end gap-1">
+                        <button onClick={() => setEditorPage(page)} className="p-1.5 rounded-lg hover:bg-violet-50 transition-colors" title="Edit Blocks"><Blocks size={14} className="text-[#9B9B9B]" /></button>
                         <button onClick={() => setEditPage(page)} className="p-1.5 rounded-lg hover:bg-blue-50 transition-colors"><Pencil size={14} className="text-[#9B9B9B]" /></button>
                         <button onClick={() => handleDelete(page.id)} className="p-1.5 rounded-lg hover:bg-red-50 transition-colors"><Trash2 size={14} className="text-[#9B9B9B]" /></button>
                       </div>
