@@ -17,6 +17,9 @@ import QRCodesPage from "./pages/dashboard/QRCodesPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 import EarningsPage from "./pages/dashboard/EarningsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
+import PublicBioPage from "./pages/public/PublicBioPage";
+import PublicFilePage from "./pages/public/PublicFilePage";
+import RedirectPage from "./pages/public/RedirectPage";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +44,11 @@ const App = () => (
               <Route path="earnings" element={<EarningsPage />} />
               <Route path="settings" element={<SettingsPage />} />
             </Route>
+            {/* Public pages */}
+            <Route path="/p/:slug" element={<PublicBioPage />} />
+            <Route path="/f/:code" element={<PublicFilePage />} />
+            {/* Short link redirect - must be last to catch slugs */}
+            <Route path="/r/:slug" element={<RedirectPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
