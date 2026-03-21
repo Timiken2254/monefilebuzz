@@ -17,6 +17,7 @@ import QRCodesPage from "./pages/dashboard/QRCodesPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 import EarningsPage from "./pages/dashboard/EarningsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
+import PageBuilderPage from "./pages/dashboard/PageBuilderPage";
 import PublicBioPage from "./pages/public/PublicBioPage";
 import PublicFilePage from "./pages/public/PublicFilePage";
 import RedirectPage from "./pages/public/RedirectPage";
@@ -43,6 +44,7 @@ const App = () => (
               <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="earnings" element={<EarningsPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="builder" element={<PageBuilderPage />} />
             </Route>
             {/* Public pages */}
             <Route path="/p/:slug" element={<PublicBioPage />} />
