@@ -44,6 +44,7 @@ const App = () => (
               <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="earnings" element={<EarningsPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="builder" element={<PageBuilderPage />} />
             </Route>
             {/* Public pages */}
             <Route path="/p/:slug" element={<PublicBioPage />} />

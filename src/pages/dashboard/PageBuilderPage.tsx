@@ -13,6 +13,7 @@ import {
   youtubeAssetProvider,
   lightGalleryComponent,
 } from '@grapesjs/studio-sdk-plugins';
+// @ts-ignore
 import '@grapesjs/studio-sdk/style';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
