@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -409,7 +409,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_file_downloads: {
+        Args: { file_id: string }
+        Returns: undefined
+      }
+      increment_link_clicks: { Args: { link_id: string }; Returns: undefined }
+      increment_page_views: { Args: { page_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
