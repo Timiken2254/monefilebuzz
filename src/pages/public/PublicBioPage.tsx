@@ -30,7 +30,7 @@ const PublicBioPage = () => {
 
       // Track view
       try {
-        await (supabase.rpc as any)("increment_page_views", { page_id: data.id });
+        await supabase.rpc("increment_page_views", { page_id: data.id });
         await supabase.from("analytics_events").insert({
           user_id: data.user_id,
           event_type: "view",

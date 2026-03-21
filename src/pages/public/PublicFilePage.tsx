@@ -74,7 +74,7 @@ const PublicFilePage = () => {
 
     // Track download
     try {
-      await (supabase.rpc as any)("increment_file_downloads", { file_id: file.id });
+      await supabase.rpc("increment_file_downloads", { file_id: file.id });
       await supabase.from("analytics_events").insert({
         user_id: file.user_id,
         event_type: "download",

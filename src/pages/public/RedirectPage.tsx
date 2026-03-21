@@ -67,7 +67,7 @@ const RedirectPage = () => {
 
   const trackAndRedirect = async (data: any) => {
     try {
-      await (supabase.rpc as any)("increment_link_clicks", { link_id: data.id });
+      await supabase.rpc("increment_link_clicks", { link_id: data.id });
       await supabase.from("analytics_events").insert({
         user_id: data.user_id,
         event_type: "click",
